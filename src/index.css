@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #F7F7F5;
+  --color-stone-surface: #EFEFED;
+  --color-hairline: #DEDED9;
+  --color-ink: #141413;
+  --color-ink-muted: #5A5A55;
+  --color-obsidian: #101112;
+  --color-obsidian-surface: #181A1C;
+  --color-obsidian-line: #282B2E;
+  --color-forest: #1B3B36;
+  --color-forest-hover: #142C28;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Smooth inertial scrolling integration with Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Subtle horizontal marquee ribbon */
+@keyframes atelier-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-atelier-marquee {
+  animation: atelier-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-atelier-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-atelier-marquee {
+    animation: none;
+  }
+}
+
+/* Subtle zero-jank architectural vignette layer */
+.atelier-grain {
+  position: relative;
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0C0D0E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A3D3B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9FC2BA;
+}
+
+/* Clean custom range slider for Solar Arc timeline */
+input[type="range"].solar-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: rgba(247, 247, 245, 0.25);
+  outline: none;
+  cursor: ew-resize;
+}
+
+input[type="range"].solar-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #F7F7F5;
+  border: 2px solid #1B3B36;
+  box-shadow: 0 0 0 6px rgba(247, 247, 245, 0.14);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+input[type="range"].solar-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 10px rgba(159, 194, 186, 0.22);
+}
+
+input[type="range"].solar-scrubber::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #F7F7F5;
+  border: 2px solid #1B3B36;
+  box-shadow: 0 0 0 6px rgba(247, 247, 245, 0.14);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+

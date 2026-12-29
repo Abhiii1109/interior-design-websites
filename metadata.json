@@ -1,0 +1,6 @@
+{
+  "name": "Solvang Atelier",
+  "description": "Architectural interior design studio crafting serene residential, hospitality, and cultural spaces across Copenhagen and Kyoto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
